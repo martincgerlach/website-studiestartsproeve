@@ -1,0 +1,119 @@
+/* LAYOUT.CSS - Grid, flexbox og layout */
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* HEADER & NAVIGATION */
+header {
+    background-color: black;
+    padding: 20px 40px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+}
+
+nav li {
+    margin: 0;
+    color:white;
+}
+
+nav a {
+    padding: 10px 15px;
+    display: block;
+}
+
+/* MAIN CONTENT */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+/* GRID LAYOUTS */
+.grid_2-1 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.grid_1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+
+
+/* GRID INSIDE DL */
+dl.grid_1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+dl.grid_1-1 div {
+    padding: 15px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+dl.grid_1-1 dt {
+    margin-bottom: 5px;
+}
+
+dl.grid_1-1 dd {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    header {
+        padding: 15px 20px;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    main {
+        padding: 20px;
+    }
+    
+    .grid_2-1,
+    .grid_1-1,
+    dl.grid_1-1 {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 800px) {
+    .grid_2-1 {
+        flex-direction: column;  
+    }
+
+    /* Cutout + stats kommer først */
+    .stats {
+        order: 1;
+    }
+
+    /* Gamle billedet kommer efter */
+    .images {
+        order: 2;
+        justify-content: start;   /* gamle billedet øverst i sin container */
+        margin-top: 20px;
+    }
+}
